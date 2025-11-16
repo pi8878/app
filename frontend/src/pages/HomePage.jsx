@@ -61,12 +61,24 @@ const HomePage = () => {
     }
   };
 
-  const playAudio = () => {
-    if (generatedSong?.audio_base64) {
-      const audio = new Audio(`data:audio/mp3;base64,${generatedSong.audio_base64}`);
-      audio.play();
-      setIsPlaying(true);
-      audio.onended = () => setIsPlaying(false);
+  const toggleAudio = () => {
+    if (isPlaying && audioRef) {
+      audioRef.pause();
+      setIsPlaying(false);
+    } else if (generatedSong?.audio_base64) {
+      if (audioRef && !audioRef.paused) {
+        audioRef.play();
+        setIsPlaying(true);
+      } else {
+        const audio = new Audio(`data:audio/mp3;base64,${generatedSong.audio_base64}`);
+        audio.play();
+        setIsPlaying(true);
+        setAudioRef(audio);
+        audio.onended = () => {
+          setIsPlaying(false);
+          setAudioRef(null);
+        };
+      }
     }
   };
 
