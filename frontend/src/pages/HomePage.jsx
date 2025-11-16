@@ -31,6 +31,7 @@ const HomePage = () => {
   const [loading, setLoading] = useState(false);
   const [generatedSong, setGeneratedSong] = useState(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [audioRef, setAudioRef] = useState(null);
 
   const handleGenerate = async () => {
     if (!notes.trim()) {
