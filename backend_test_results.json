@@ -1,0 +1,48 @@
+{
+  "timestamp": "2025-11-16T00:37:43.589540",
+  "total_tests": 8,
+  "passed_tests": 8,
+  "success_rate": "100.0%",
+  "test_details": [
+    {
+      "test": "API Root Endpoint",
+      "success": true,
+      "details": "Status: 200, Message: MemoryTunes API - Transform Notes into Music"
+    },
+    {
+      "test": "Get Songs (Empty Library)",
+      "success": true,
+      "details": "Status: 200, Songs count: 0"
+    },
+    {
+      "test": "Generate Song",
+      "success": true,
+      "details": "Status: 200, Song ID: 533065bf-4495-4633-bf77-f1d89748608e, Duration: 55s, Audio data present"
+    },
+    {
+      "test": "Get Song by ID",
+      "success": true,
+      "details": "Status: 200, Retrieved song: Biology Test Song"
+    },
+    {
+      "test": "Get Songs (With Data)",
+      "success": true,
+      "details": "Status: 200, Songs count: 1, First song: Biology Test Song"
+    },
+    {
+      "test": "Delete Song",
+      "success": true,
+      "details": "Status: 200, Message: Song deleted successfully"
+    },
+    {
+      "test": "Invalid Song Generation",
+      "success": true,
+      "details": "Status: 422 (Expected 422 for validation error)"
+    },
+    {
+      "test": "Get Non-existent Song",
+      "success": true,
+      "details": "Status: 404 (Expected 404 for not found)"
+    }
+  ]
+}
