@@ -173,7 +173,7 @@ const LibraryPage = () => {
                       size="sm"
                       className="flex-1 bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600"
                     >
-                      <Volume2 className="w-4 h-4 mr-1" />
+                      {playingSongId === song.id ? <Pause className="w-4 h-4 mr-1" /> : <Volume2 className="w-4 h-4 mr-1" />}
                       {playingSongId === song.id ? "Pause" : "Play"}
                     </Button>
                     <Button
