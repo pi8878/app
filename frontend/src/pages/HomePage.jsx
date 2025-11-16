@@ -238,12 +238,11 @@ const HomePage = () => {
                   <div className="flex gap-3">
                     <Button
                       data-testid="play-song-button"
-                      onClick={playAudio}
-                      disabled={isPlaying}
+                      onClick={toggleAudio}
                       className="flex-1 bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600"
                     >
                       <Volume2 className="w-4 h-4 mr-2" />
-                      {isPlaying ? "Playing..." : "Play Song"}
+                      {isPlaying ? "Pause" : "Play Song"}
                     </Button>
                     <Button
                       data-testid="download-song-button"
