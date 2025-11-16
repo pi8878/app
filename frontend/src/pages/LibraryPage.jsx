@@ -42,12 +42,29 @@ const LibraryPage = () => {
     }
   };
 
-  const playAudio = (song) => {
-    if (song.audio_base64) {
-      const audio = new Audio(`data:audio/mp3;base64,${song.audio_base64}`);
-      audio.play();
-      setPlayingSongId(song.id);
-      audio.onended = () => setPlayingSongId(null);
+  const toggleAudio = (song) => {
+    if (playingSongId === song.id && audioRef) {
+      // Pause current song
+      audioRef.pause();
+      setPlayingSongId(null);
+      setAudioRef(null);
+    } else {
+      // Stop any currently playing audio
+      if (audioRef) {
+        audioRef.pause();
+      }
+      
+      // Play new song
+      if (song.audio_base64) {
+        const audio = new Audio(`data:audio/mp3;base64,${song.audio_base64}`);
+        audio.play();
+        setPlayingSongId(song.id);
+        setAudioRef(audio);
+        audio.onended = () => {
+          setPlayingSongId(null);
+          setAudioRef(null);
+        };
+      }
     }
   };
 
