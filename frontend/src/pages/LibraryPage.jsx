@@ -169,13 +169,12 @@ const LibraryPage = () => {
                   <div className="flex gap-2">
                     <Button
                       data-testid={`play-button-${song.id}`}
-                      onClick={() => playAudio(song)}
-                      disabled={playingSongId === song.id}
+                      onClick={() => toggleAudio(song)}
                       size="sm"
                       className="flex-1 bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-600 hover:to-pink-600"
                     >
                       <Volume2 className="w-4 h-4 mr-1" />
-                      {playingSongId === song.id ? "Playing" : "Play"}
+                      {playingSongId === song.id ? "Pause" : "Play"}
                     </Button>
                     <Button
                       data-testid={`download-button-${song.id}`}
