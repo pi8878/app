@@ -24,6 +24,7 @@ const LibraryPage = () => {
   const [playingSongId, setPlayingSongId] = useState(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [songToDelete, setSongToDelete] = useState(null);
+  const [audioRef, setAudioRef] = useState(null);
 
   useEffect(() => {
     fetchSongs();
